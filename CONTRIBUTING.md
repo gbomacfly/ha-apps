@@ -20,6 +20,7 @@ Each app has a folder that is called like its project on GitHub, in lower case:
 | `CHANGELOG.md` | starts with a section for the current version, such as `## 1.2.3` |
 | `translations/en.yaml`, `translations/de.yaml` | texts of the options |
 | `icon.png` | square, 128 pixels or more |
+| `apparmor.txt` | optional: what the app may do, as an AppArmor profile. Home Assistant gives one point more for it in the security rating |
 
 Add it to the tables in `README.md` and `README.de.md` too, and to `setup.sh`.
 
