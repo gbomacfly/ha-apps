@@ -10,6 +10,7 @@ Eine Adresse für alle Apps (früher Add-ons genannt). Du brauchst Home Assistan
 | App | |
 | --- | --- |
 | [WatchYourLAN](watchyourlan) | Zeigt die Geräte in deinem Netzwerk und meldet neue. [Projekt](https://github.com/gbomacfly/WatchYourLAN) |
+| [groovelint](groovelint) | Findet Probleme in deiner Musiksammlung, taggt und sortiert sie. [Projekt](https://github.com/gbomacfly/groovelint) |
 
 ## Installation
 
@@ -29,6 +30,7 @@ Hast du `https://github.com/gbomacfly/WatchYourLAN` als Repository hinzugefügt,
 Integrationen bringen Daten als Entitäten nach Home Assistant. Sie liegen nicht in diesem Repository, weil der Marketplace für jede ein eigenes braucht:
 
 - [WatchYourLAN](https://github.com/gbomacfly/ha-watchyourlan/blob/main/README.de.md): Geräte in deinem Netzwerk als Entitäten
+- [groovelint](https://github.com/gbomacfly/ha-groovelint/blob/main/README.de.md): Probleme in deiner Musiksammlung und laufende Aufgaben als Entitäten
 
 ## Mehr
 

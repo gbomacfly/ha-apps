@@ -1,0 +1,6 @@
+configuration:
+  folders:
+    name: "Ordner mit Musik"
+    description: "Jeder Ordner beginnt mit /media oder /share, zum Beispiel /media/musik. groovelint durchsucht alles darin."
+network:
+  3230/tcp: "Weboberfläche, API und MCP ohne Home Assistant. Setz in groovelint ein Passwort, bevor du diesen Port öffnest."
