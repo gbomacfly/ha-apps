@@ -1,0 +1,4 @@
+# Lets Home Assistant use this repository as an app repository. Each app has its own folder.
+name: "Apps by gbomacfly"
+url: "https://github.com/gbomacfly/ha-apps"
+maintainer: "gbomacfly"

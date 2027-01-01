@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+    branches: [main, "release-*"]
+  pull_request:
+  schedule:
+    # New versions of Home Assistant can bring new rules
+    - cron: "47 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.apps.outputs.apps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck ./*.sh
+      - run: bash test.sh
+      - id: apps
+        run: echo "apps=$(printf '%s\n' */config.yaml | xargs -n1 dirname | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+
+  # Reads the configuration the way Home Assistant does
+  lint:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.test.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: frenck/action-app-linter@95b30c46a7dce97b6fcf8ac4b0eee296b95fedec # v3.0.0
+        with:
+          path: ${{ matrix.app }}

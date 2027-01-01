@@ -1,0 +1,46 @@
+name: announce
+# The last job of a release in the projects calls this, after the Docker image is published.
+# It writes the new version into the app. HA_APPS_KEY is a deploy key of this repository,
+# setup.sh makes one for each project.
+on:
+  workflow_call:
+    secrets:
+      HA_APPS_KEY:
+        required: false
+
+permissions: {}
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          HA_APPS_KEY: ${{ secrets.HA_APPS_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -z $HA_APPS_KEY ]]; then
+            echo "::notice::no secret HA_APPS_KEY, the Home Assistant app stays as it is"
+            exit 0
+          fi
+          name=${GITHUB_REPOSITORY#*/}
+          name=${name,,}
+          work=$(mktemp -d)
+          (umask 077 && printf '%s\n' "$HA_APPS_KEY" >"$work/key")
+          # the keys of GitHub, as it publishes them, instead of trusting whoever answers
+          gh api meta --jq '.ssh_keys[] | "github.com " + .' >"$work/hosts"
+          export GIT_SSH_COMMAND="ssh -i $work/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$work/hosts"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q git@github.com:gbomacfly/ha-apps.git "$work/ha-apps"
+          cd "$work/ha-apps"
+          bash update.sh "$name" "$GITHUB_REF_NAME"
+          if [[ -z $(git status --porcelain) ]]; then exit 0; fi
+          git add "$name"
+          git commit -q -m "$name ${GITHUB_REF_NAME#v}"
+          # two projects can have a release at the same time
+          for _ in 1 2 3 4 5; do
+            if git push -q; then exit 0; fi
+            git pull -q --rebase
+          done
+          exit 1

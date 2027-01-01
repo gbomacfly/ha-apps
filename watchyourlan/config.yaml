@@ -1,0 +1,30 @@
+name: "WatchYourLAN"
+# Also the tag of the image. update.sh writes it after each release of WatchYourLAN.
+version: "2.28.0"
+slug: "watchyourlan"
+description: "Network IP scanner with web GUI. Lists all devices and notifies you about new ones."
+url: "https://github.com/gbomacfly/WatchYourLAN"
+image: "ghcr.io/gbomacfly/watchyourlan"
+# The image is the normal Docker image, without the labels of Home Assistant images
+legacy: true
+arch:
+  - "amd64"
+  - "aarch64"
+startup: "application"
+boot: "auto"
+# Shows the web GUI inside Home Assistant, protected by its login
+ingress: true
+ingress_port: 8840
+panel_icon: "mdi:lan"
+panel_title: "WatchYourLAN"
+# arp-scan needs direct access to the network interface
+host_network: true
+privileged:
+  - "NET_RAW"
+# Stops the app during a backup, so the database is saved in a consistent state
+backup: "cold"
+options:
+  direct_access: false
+schema:
+  # Read by backend/internal/ingress in the WatchYourLAN repository
+  direct_access: "bool"
