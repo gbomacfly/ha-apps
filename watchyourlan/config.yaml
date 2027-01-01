@@ -10,8 +10,6 @@ legacy: true
 arch:
   - "amd64"
   - "aarch64"
-startup: "application"
-boot: "auto"
 # Shows the web GUI inside Home Assistant, protected by its login
 ingress: true
 ingress_port: 8840
