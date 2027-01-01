@@ -48,8 +48,9 @@ fi
 
 log=$app/CHANGELOG.md
 new=$(mktemp)
-awk -v version="$version" -v notes="$(sed 's/\\/\\\\/g' <<<"$notes")" '
-    !done && /^## / { print "## " version "\n\n" notes "\n"; done = 1 }
+# by environment, because -v would change backslashes in the notes
+notes=$notes awk -v version="$version" '
+    !done && /^## / { print "## " version "\n\n" ENVIRON["notes"] "\n"; done = 1 }
     { print }' "$log" >"$new"
 cat "$new" >"$log"
 rm "$new"
