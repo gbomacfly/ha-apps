@@ -20,6 +20,7 @@ Jede App hat einen Ordner, der wie ihr Projekt auf GitHub heißt, in Kleinbuchst
 | `CHANGELOG.md` | beginnt mit einem Abschnitt für die aktuelle Version, zum Beispiel `## 1.2.3` |
 | `translations/en.yaml`, `translations/de.yaml` | Texte der Optionen |
 | `icon.png` | quadratisch, mindestens 128 Pixel |
+| `apparmor.txt` | freiwillig: was die App darf, als AppArmor-Profil. Home Assistant gibt dafür einen Punkt mehr in der Sicherheitsbewertung |
 
 Trag sie auch in die Tabellen in `README.md` und `README.de.md` ein und in `setup.sh`.
 

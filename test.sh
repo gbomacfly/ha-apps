@@ -15,6 +15,13 @@ for config in */config.yaml; do
     for f in README.md README.de.md; do
         grep -qF "]($app)" "$f" || fail "$app is missing in $f"
     done
+    if [[ -f $app/apparmor.txt ]]; then
+        # Home Assistant refuses a file with none or several
+        [[ $(grep -c '^profile ' "$app/apparmor.txt") == 1 ]] || fail "$app: apparmor.txt needs exactly one profile"
+        if command -v apparmor_parser >/dev/null; then
+            apparmor_parser --skip-kernel-load --skip-cache "$app/apparmor.txt" || fail "$app: apparmor.txt has a mistake"
+        fi
+    fi
     echo "$app $version"
 done
 
