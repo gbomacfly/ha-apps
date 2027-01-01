@@ -10,6 +10,7 @@ One address for all apps (formerly called add-ons). You need Home Assistant OS o
 | App | |
 | --- | --- |
 | [WatchYourLAN](watchyourlan) | Shows the devices in your network and notifies you about new ones. [Project](https://github.com/gbomacfly/WatchYourLAN) |
+| [groovelint](groovelint) | Finds problems in your music library, tags and sorts it. [Project](https://github.com/gbomacfly/groovelint) |
 
 ## Installation
 
@@ -29,6 +30,7 @@ If you added `https://github.com/gbomacfly/WatchYourLAN` as a repository, you do
 Integrations bring data into Home Assistant as entities. They are not in this repository, because the Marketplace needs one repository for each:
 
 - [WatchYourLAN](https://github.com/gbomacfly/ha-watchyourlan): devices in your network as entities
+- [groovelint](https://github.com/gbomacfly/ha-groovelint): problems in your music library and running tasks as entities
 
 ## More
 

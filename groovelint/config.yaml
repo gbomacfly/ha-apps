@@ -1,0 +1,36 @@
+name: "groovelint"
+# Also the tag of the image. update.sh writes it after each release of groovelint.
+version: "0.24.0"
+slug: "groovelint"
+description: "Finds problems in your music library, tags, sorts and looks after it, with preview and undo."
+url: "https://github.com/gbomacfly/groovelint"
+# An image of its own: it runs as root, as nobody else may write to /data and /media
+image: "ghcr.io/gbomacfly/ha-groovelint"
+arch:
+  - "amd64"
+  - "aarch64"
+# Shows the web UI inside Home Assistant, protected by its login
+ingress: true
+ingress_port: 3230
+panel_icon: "mdi:album"
+panel_title: "groovelint"
+# Closed until somebody opens it under Configuration > Network
+ports:
+  3230/tcp: null
+map:
+  - type: "media"
+    read_only: false
+  - type: "share"
+    read_only: false
+# Tells the integration ha-groovelint where the app is
+discovery:
+  - "groovelint"
+# Stops the app during a backup, so the database is saved in a consistent state
+backup: "cold"
+options:
+  folders:
+    - "/media"
+schema:
+  # Read by crates/groovelint/src/server/home_assistant.rs in the groovelint repository
+  folders:
+    - "match(^/(media|share)(/.*)?$)"
