@@ -27,4 +27,4 @@ Turn it on if you need the port, for example for Prometheus, the API or the [int
 
 Please report problems on [GitHub](https://github.com/gbomacfly/WatchYourLAN/issues).
 
-WatchYourLAN is released under the MIT license.
+WatchYourLAN is released under the MIT license. The changes in this fork were written by an AI (Claude, Anthropic) and have not been reviewed line by line by a human. This does not apply to the original code by aceberg.

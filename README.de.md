@@ -12,6 +12,11 @@ Eine Adresse für alle Apps (früher Add-ons genannt). Du brauchst Home Assistan
 | [WatchYourLAN](watchyourlan) | Zeigt die Geräte in deinem Netzwerk und meldet neue. [Projekt](https://github.com/gbomacfly/WatchYourLAN) |
 | [groovelint](groovelint) | Findet Probleme in deiner Musiksammlung, taggt und sortiert sie. [Projekt](https://github.com/gbomacfly/groovelint) |
 
+> [!WARNING]
+> **Von einer KI geschrieben.** Die Dateien hier, groovelint und die Änderungen im Fork von WatchYourLAN hat eine KI
+> geschrieben (Claude, Anthropic). **Kein Mensch hat den Code Zeile für Zeile geprüft.** Das ursprüngliche WatchYourLAN
+> stammt von [aceberg](https://github.com/aceberg/WatchYourLAN), dafür gilt das nicht. Nutzung auf eigene Gefahr, siehe [LICENSE](LICENSE).
+
 ## Installation
 
 [![Repository zu Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fgbomacfly%2Fha-apps)

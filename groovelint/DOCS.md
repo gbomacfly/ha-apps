@@ -25,4 +25,4 @@ groovelint changes nothing until you allow it there under **Settings → Rules a
 
 Please report problems on [GitHub](https://github.com/gbomacfly/groovelint/issues).
 
-groovelint is released under the Apache-2.0 license.
+groovelint is released under the Apache-2.0 license. All code was written by an AI (Claude, Anthropic) and has not been reviewed line by line by a human.
