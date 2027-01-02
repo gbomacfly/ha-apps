@@ -1,6 +1,6 @@
 name: "groovelint"
 # Also the tag of the image. update.sh writes it after each release of groovelint.
-version: "0.25.0"
+version: "0.25.1"
 slug: "groovelint"
 description: "Finds problems in your music library, tags, sorts and looks after it, with preview and undo."
 url: "https://github.com/gbomacfly/groovelint"
